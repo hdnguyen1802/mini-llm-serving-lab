@@ -2,7 +2,7 @@ import numpy as np
 
 def stable_softmax(logits): #prevent overflow
 
-    max_logits = np.array(logits, axis=-1, keepdims=True)
+    max_logits = np.max(logits, axis=-1, keepdims=True)
     exp_logits = np.exp(logits-max_logits)
     total = np.sum(exp_logits, axis=-1, keepdims=True)
 
